@@ -1,0 +1,37 @@
+{
+    "commonProperties": {
+        "level": 1,
+        "levelMod": 0,
+        "isBoss": false,
+        "actions": 2
+    },
+
+    "slime": {
+        "name": "Slime",
+        "levelMod": -1,
+        "img": "/assets/entities/WildForest/slime.png",
+        "flavorText": "Slimes are very simple creatures, they are just nuisances but there is a lot of them around, do they even think?",
+        "stats": {
+            "health": 10,
+            "attack": {
+                "min": 1,
+                "max": 5,
+                "crit": 2,
+                "critChance": 20,
+                "accuracy": 80
+            },
+            "defense": {
+                "min": 1,
+                "max": 3,
+                "evasion": 5
+            }
+        },
+        "loot": {
+            "xp": [
+                1,
+                5
+            ]
+        },
+        "effects": null
+    }
+}

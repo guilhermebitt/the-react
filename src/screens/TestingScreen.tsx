@@ -1,21 +1,30 @@
 // Dependencies
 import { Link } from 'react-router-dom';
 import { useLocalStorage } from 'usehooks-ts';
-import { useStore } from '@/stores';
+import { useGameStore } from '@/store/useGameStore';
 
 // Components
 import InventorySection from '@/components/sections/InventorySection';
-
-// Stylesheet
-//import styles from './menus.module.css';
+import { useEffect, useState } from 'react';
 
 // Testing Component/Screen
 function TestingScreen() {
   // Getting the lastScreen from localStorage
   const [lastScreen, setLastScreen] = useLocalStorage('lastScreen', '/');
+  const [test, setTest] = useState("");
 
-  // Inventory store
-  const inv = useStore("inventory", "actions");
+  // Game Store
+  const engine = useGameStore((state) => state.engine);
+
+  useEffect(() => {
+    // Spawning new GameObject
+    const playerSpawned = engine.dispatch({ type: "spawnPlayer" });
+    const enemySpawned = engine.dispatch({ type: "spawnEnemy", enemyKey: "slime" });
+
+    if (enemySpawned.success && playerSpawned.success) {
+      engine.dispatch({ type: "attack", attackerId: playerSpawned.playerId, targetId: enemySpawned.enemyId });
+    }
+  }, []);
 
   return (
     <main>
@@ -29,10 +38,7 @@ function TestingScreen() {
 
       {/* New Features Section */}
       <section>
-        <InventorySection />
-        <button onClick={() => {inv.addItem("unknown_helmet")}}>Add item</button>
-        <button onClick={() => {inv.addItem("iron_sword", 'equipments')}}>Add equipment</button>
-        <button onClick={() => {inv.generateItem()}}>Generate Item</button>
+        <p>{test}</p>
       </section>
     </main>
   );
