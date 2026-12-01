@@ -2,6 +2,7 @@ import { GameState } from "@/engine/core/types";
 import { Action } from "./types";
 import { validateAttack, validateSpawnEnemy } from "./validators/combat";
 import { validateSpawnPlayer } from "./validators/game";
+import { validateCreateSave } from "./validators/save";
 
 export interface ValidationResult {
   valid: boolean;
@@ -16,6 +17,8 @@ export type ActionValidator<T extends Action["type"]> = (
 type ValidatorMap = { [K in Action["type"]]?: ActionValidator<K> }
 
 const validators: ValidatorMap = {
+  debug: (state, action) => ({ valid: true }),
+  createSave: validateCreateSave,
   attack: validateAttack,
   spawnEnemy: validateSpawnEnemy,
   spawnPlayer: validateSpawnPlayer,

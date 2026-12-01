@@ -5,7 +5,7 @@ export type HealthStat = {
     max: number;
 }
 
-export class HealthComponent extends Component {
+export class HealthComponent extends Component<"health"> {
     readonly kind = "health" as const;
     private health: HealthStat;
 

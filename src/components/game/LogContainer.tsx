@@ -8,8 +8,8 @@ import { faXmark } from '@fortawesome/free-solid-svg-icons';
 // Components
 import ComponentBorder from '../ui/ComponentBorder';
 
-// Hooks
-import { useStore } from '@/stores';
+import { useEngineStore } from '@/stores/engineStore';
+import { useUIStore } from '@/stores/uiStore';
 
 // Stylesheets
 import styles from './LogContainer.module.css';
@@ -17,11 +17,9 @@ import '../../assets/css/scrollbar.css';
 
 function LogContainer() {
   // Stores
-  const game = useStore("game", "actions")
-  const logText = game.getCurrent().logText;
-  const [, setSettings] = useLocalStorage('settings');
+  //const logText = game.getCurrent().logText;
 
-  useEffect(() => {
+  /* useEffect(() => {
     if (logText.length > 200) {
       const newLogText = [...logText];
 
@@ -34,14 +32,12 @@ function LogContainer() {
 
       game.update({ logText: newLogText });
     }
-  }, [logText]);
+  }, [logText]); */
+
+  const setData = useUIStore((s) => s.setData);
 
   function closeLog() {
-    setSettings(
-      produce((draft) => {
-        draft.showLog = false;
-      })
-    );
+    setData({ showLog: false });
   }
 
   return (
@@ -57,13 +53,13 @@ function LogContainer() {
       >
         <div className={styles.logContainer}>
           <button className={styles.close} onClick={closeLog}>
-            <FontAwesomeIcon 
-              id={styles["music-icon"]} 
+            <FontAwesomeIcon
+              id={styles["music-icon"]}
               icon={faXmark}
             />
           </button>
           <div className={`${styles.textContainer} scrollbar-black`}>
-            {(Array.isArray(logText) ? logText : [])
+            {/* {(Array.isArray(logText) ? logText : [])
               .slice() // creates a copy
               .reverse() // reverts the order
               .map((html, index) => (
@@ -72,7 +68,7 @@ function LogContainer() {
                   className={styles.logLine}
                   dangerouslySetInnerHTML={{ __html: html }}
                 />
-              ))}
+              ))} */}
           </div>
         </div>
       </ComponentBorder>

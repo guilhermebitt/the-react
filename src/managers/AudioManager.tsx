@@ -40,7 +40,7 @@ export function AudioManager() {
     if (firstLoad) return;
 
     Object.values(audiosObj).forEach((audio) => {
-      // If the audio as no type, returns
+      // If the audio has no type, returns
       if (!audio?.type) return;
 
       // Matching the audio type 

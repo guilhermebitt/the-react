@@ -51,89 +51,95 @@ import DeathScreen from "./screens/DeathScreen";
 import Credits from "./screens/Credits";
 import TestingScreen from "./screens/TestingScreen";
 
+// Stores
+import { useUIStore } from "@/stores/uiStore";
+
 // Stylesheet
 import "@/assets/css/App.css";
 
 function App() {
-  return (
-    <BrowserRouter>
-      <Managers />
-      <Logics />
-      <AppRoutes />
-    </BrowserRouter>
-  );
+    return (
+        <BrowserRouter>
+            <Managers />
+            <Logics />
+            <AppRoutes />
+        </BrowserRouter>
+    );
 }
 
 function AppRoutes() {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const [, setLastScreen] = useLocalStorage("lastScreen", "/");
-  const [settings] = useLocalStorage("settings", {showLog: false, showBestiary: false});
+    const navigate = useNavigate();
+    const location = useLocation();
+    const [, setLastScreen] = useLocalStorage("lastScreen", "/");
 
-  // Keeping the last route
-  const prevLocationRef = useRef(location.pathname);
+    const showLog = useUIStore(s => s.data.showLog);
+    const showBestiary = useUIStore(s => s.data.showBestiary);
 
-  // change the lastScreen after going to another page
-  useEffect(() => {
-    setLastScreen(prevLocationRef.current);
-    prevLocationRef.current = location.pathname;
-  }, [location]);
+    // Keeping the last route
+    const prevLocationRef = useRef(location.pathname);
 
-  // when the user refreshes the page, the game back to /menu
-  useEffect(() => {
-    if (location.pathname !== "/menu" && location.pathname !== "/") {
-      //navigate("/menu", { replace: true });
-      navigate("/menu", { replace: true });
-    }
-  }, []);
+    // change the lastScreen after going to another page
+    useEffect(() => {
+        setLastScreen(prevLocationRef.current);
+        prevLocationRef.current = location.pathname;
+    }, [location]);
 
-  return (
-    <>
-      <Routes>
-        {/* Menus */}
-        <Route path="/menu" element={<Menu />} />
-        <Route path="/saves" element={<Saves />} />
-        <Route path="/settings" element={<Settings />} />
-        <Route path="/credits" element={<Credits />} />
+    // when the user refreshes the page, the game back to /menu
+    useEffect(() => {
+        if (location.pathname !== "/menu" && location.pathname !== "/") {
+            //navigate("/menu", { replace: true });
+            navigate("/menu", { replace: true });
+        }
+    }, []);
 
-        {/* Game Screens */}
-        <Route path="/mapscreen" element={<MapScreen />} />
-        <Route path="/deathscreen" element={<DeathScreen />} />
+    return (
+        <>
+            <Routes>
+                {/* Menus */}
+                <Route path="/menu" element={<Menu />} />
+                <Route path="/saves" element={<Saves />} />
+                <Route path="/settings" element={<Settings />} />
+                <Route path="/credits" element={<Credits />} />
 
-        {/* Event Screens */}
-        <Route path="/battle/*" element={<BattleEvent />} />
+                {/* Game Screens */}
+                <Route path="/mapscreen" element={<MapScreen />} />
+                <Route path="/deathscreen" element={<DeathScreen />} />
 
-        {/* Testing New Features */}
-        <Route path="/test" element={<TestingScreen />} />
+                {/* Event Screens */}
+                <Route path="/battle/*" element={<BattleEvent />} />
 
-        {/* In Case of Page Not Found */}
-        <Route path="*" element={<Menu />} />
-      </Routes>
+                {/* Testing New Features */}
+                <Route path="/test" element={<TestingScreen />} />
 
-      {settings.showLog && <LogContainer />}
-      {settings.showBestiary && <BestiaryContainer />}
-    </>
-  );
+                {/* In Case of Page Not Found */}
+                <Route path="*" element={<Menu />} />
+            </Routes>
+
+            {showLog && <LogContainer />}
+            {showBestiary && <BestiaryContainer />}
+        </>
+    );
 }
 
 // Game Managers
 function Managers() {
-  return (
-    <>
-      <AudioManager />
-      <PlayerManager />
-      <MapManager />
-    </>
-  );
+    return (
+        <>
+            <AudioManager />
+            <PlayerManager />
+            <MapManager />
+            <BattleManager />
+        </>
+    );
 }
 
 // Game Logics
 function Logics() {
-  return (
-    <>
-      <BattleManager />
-    </>
-  )
+    return (
+        <>
+
+        </>
+    )
 }
 
 // Export

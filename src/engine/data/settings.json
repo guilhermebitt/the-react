@@ -1,0 +1,7 @@
+{
+    "difficulty": "normal",
+    "muted": false,
+    "volume": 1,  // 0 to 1
+    "sfxVolume": 1, // 0 to 1
+    "musicVolume": 0.5 // 0 to 1
+}

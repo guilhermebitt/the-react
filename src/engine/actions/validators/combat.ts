@@ -5,8 +5,9 @@ import enemiesJson from "@/engine/data/enemies.json";
 
 export function validateAttack(state: GameState, action: Extract<CombatAction, { type: "attack" }>): ValidationResult {
     const { attackerId, targetId } = action;
-    if ( !attackerId || !state.entities.has(attackerId)) return { valid: false, message: "Invalid attacker" };
-    if ( !targetId || !state.entities.has(targetId)) return { valid: false, message: "Invalid target" };
+
+    if ( !attackerId || !state.world.get(attackerId)) return { valid: false, message: "Invalid attacker" };
+    if ( !targetId || !state.world.get(targetId)) return { valid: false, message: "Invalid target" };
     if (state.phase !== "playerTurn") return { valid: false, message: "Not player's turn" };
     
     return { valid: true };

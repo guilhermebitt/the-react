@@ -1,5 +1,5 @@
 // Importing dependencies
-import { create, StoreApi, UseBoundStore } from "zustand";
+import { create } from "zustand";
 import settings from "@/data/settings.json"
 
 // Audio types
@@ -71,7 +71,7 @@ export const useAudiosStore = create<AudioStore>((set, get) => ({
     audio.start = () => {
       audio.pause();
       audio.currentTime = 0;
-      audio.play().catch(() => {});
+      audio.play().catch(() => { });
     };
     // stops the audio
     audio.stop = () => {

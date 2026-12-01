@@ -11,9 +11,6 @@ import { produce } from "immer";
 // Components
 import OptionButtons from "../common/OptionButtons";
 
-// Hooks
-import { useStore } from "@/stores";
-
 // Stylesheets
 import styles from "./Header.module.css";
 

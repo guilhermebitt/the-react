@@ -1,8 +1,5 @@
-import { EnemyComponents, PlayerComponents } from "../factories/createEntity";
-import { GameObject, ObjectID, World } from "./go-c";
-
-type Player = GameObject<PlayerComponents>;
-type Enemy = GameObject<EnemyComponents>;
+import { DifficultyLevel } from "@/engine/rules/difficulty";
+import { ObjectID, World } from "@/engine/core/go-c";
 
 export type GamePhase = "playerTurn" | "enemyTurn" | "gameOver";
 
@@ -11,18 +8,18 @@ export const PLAYER_ID: ObjectID = "player";
 export class GameState {
     world: World = new World();
     phase: GamePhase = "playerTurn";
-    entities: Map<ObjectID, Player | Enemy> = new Map();
     entityCount: Map<string, number> = new Map();
+    difficulty: DifficultyLevel = "normal";
 
-    save: number = 0;
     map: string | null = null;
     section: number | null = null;
 
-    terminal: string[] = [];
-    log: string[] = [];
+    gameLog: string[] = [];
 
     seed: number;
     rng: number;
+
+    saveLoadedAt: number | null = null;
 
     constructor(rng: number) {
         this.seed = rng;

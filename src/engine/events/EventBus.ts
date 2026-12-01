@@ -1,6 +1,6 @@
 import { GameEvent } from "@/engine/events/types";
 
-type Handler<T extends GameEvent["type"]> = (e: Extract<GameEvent, { type: T }>) => void;
+export type Handler<T extends GameEvent["type"]> = (e: Extract<GameEvent, { type: T }>) => void;
 
 export class EventBus {
   private handlers = new Map<string, Set<Function>>();
@@ -19,7 +19,7 @@ export class EventBus {
   off<T extends GameEvent["type"]>(type: T, h: Handler<T>) {
     this.handlers.get(type)?.delete(h);
   }
-  offAny(h: (e: GameEvent) => void) { return this.off("*" as any, h as any); }
+  offAny(h: (e: GameEvent) => void): void { this.allHandlers.delete(h); }
 
   emit(e: GameEvent) {
     this.handlers.get(e.type)?.forEach(h => h(e));

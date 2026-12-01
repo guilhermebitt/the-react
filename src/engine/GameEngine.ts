@@ -5,26 +5,44 @@ import { validate } from "@/engine/actions/validate";
 import { createRng } from "@/engine/rules/rng";
 import { CombatSystem } from "@/engine/systems/CombatSystem";
 import { GameSystem } from "@/engine/systems/GameSystem";
+import { getActionHandler } from "@/engine/handlers";
+import { ActionHandlerContext } from "@/engine/handlers/types";
+import { GameLogSystem } from "./systems/GameLogSystem";
 
 export type DispatchResult = {
   success: boolean;
   [key: string]: any;
 };
 
+export type Systems = Map<string, CombatSystem | GameSystem | GameLogSystem>;
+
+// state is nullable, what will define the state will be the save system, 
+// which will load the state from a save file or create a new one if none exists.
 export class GameEngine {
+  state: GameState | null = null;
   readonly events = new EventBus();
-  readonly state: GameState;
-  readonly systems = new Map<string, CombatSystem | GameSystem>()
+  readonly systems: Systems = new Map<string, CombatSystem | GameSystem | GameLogSystem>()
   /* private turns: TurnSystem; */
 
-  constructor(seed: number) {
-    this.state = new GameState(createRng(seed).rng);
-
+  constructor() {
     this.systems.set("combat", new CombatSystem(this.events));
     this.systems.set("game", new GameSystem(this.events));
+    this.systems.set("log", new GameLogSystem(this.events));
+  }
+
+  // The independent game loader will call this function to start the game state, either by loading a save or creating a new one.
+  startState(state: GameState) {
+    this.state = state;
+    this.events.emit({ type: "stateStarted", state });
   }
 
   dispatch(action: Action): DispatchResult {
+    if (!this.state) {
+      console.error("Game state is not initialized.");
+      return { success: false };
+    }
+
+    // Validating the action before dispatching it to the appropriate system or handler.
     const result = validate(this.state, action);
 
     if (!result.valid) {
@@ -33,20 +51,18 @@ export class GameEngine {
       return { success: false };
     }
 
-    const combat = this.systems.get("combat") as CombatSystem;
-    const game = this.systems.get("game") as GameSystem;
-    if (!combat || !game) { console.error("System not found"); return { success: false }; }
+    // Handling the action by dispatching it to the appropriate system or handler.
+    const context: ActionHandlerContext = {
+      state: this.state,
+      events: this.events,
+      systems: this.systems,
+    };
 
-    // OBS: A System should be responsible for handling the action, not the engine directly. The engine just validates and dispatches it to the appropriate system.
-    // Also, the System should not be able to see other systems, only the GameState and the EventBus. The GameState should be the single source of truth for the game world.
-    // For mult-system interactions, prefer creating a handler to the action
-    switch (action.type) {
-      case "attack": return { success: true, _: combat.resolveAttack(this.state, action.attackerId, action.targetId) }; // Need implementation of resolveAttack method
-      case "spawnEnemy": return { success: true, enemyId: combat.spawnEnemy(this.state, action.enemyKey) };
-      case "spawnPlayer": return { success: true, playerId: game.spawnPlayer(this.state) };
-      default: console.warn(`No system to handle action type ${(action as Action)?.type}`); return { success: false };
+    const handler = getActionHandler(action.type);
+    if (handler) {
+      return handler(context, action as never);
     }
 
-    return { success: true };
+    return { success: false };
   }
 }

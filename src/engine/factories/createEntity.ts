@@ -3,6 +3,7 @@ import { GameState, PLAYER_ID } from "@/engine/core/types";
 import { EnemyTag, PlayerTag } from "../components/tags";
 import { HealthComponent } from "../components/stats";
 import enemyData from "@/engine/data/enemies.json";
+import { getDifficulty } from "../rules/difficulty";
 
 export type PlayerComponents = "player" | "health";
 export type EnemyComponents = "enemy" | "health";
@@ -26,7 +27,7 @@ export function createEnemy(state: GameState, enemyKey: string): GameObject<Enem
 
     const enemy = new GameObject<EnemyComponents>(id)
         .add(new EnemyTag())
-        .add(new HealthComponent(enemyInfo.stats.health));
+        .add(new HealthComponent(Math.round(enemyInfo.stats.health * getDifficulty(state).enemyHealth)));
 
     return enemy;
 }

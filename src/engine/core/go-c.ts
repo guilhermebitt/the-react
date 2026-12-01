@@ -3,11 +3,11 @@
 import { ComponentMap, ComponentKind } from "@/engine/components";
 
 // Components are used to add functionality to entities in the game engine.
-export abstract class Component {
+export abstract class Component<K extends ComponentKind> {
     // Garanting that all component can access the gameObject they are attached to.
-    protected gameObject!: GameObject<any>;
+    protected gameObject!: GameObject<K>;
 
-    attach(gameObject: GameObject<any>): void {
+    attach(gameObject: GameObject<K>): void {
         this.gameObject = gameObject;
     }
 }
@@ -39,8 +39,8 @@ export class World {
         return go;
     }
 
-    get(id: ObjectID): GameObject<any> | undefined { return this.objects.get(id); }
-    getAll(): GameObject<any>[] { return Array.from(this.objects.values()); }
+    get<K extends ComponentKind>(id: ObjectID): GameObject<K> | undefined { return this.objects.get(id); }
+    getAll<K extends ComponentKind>(): GameObject<K>[] { return Array.from(this.objects.values()); }
 
     destroy(id: ObjectID): void { this.pendingRemovals.add(id); }
 

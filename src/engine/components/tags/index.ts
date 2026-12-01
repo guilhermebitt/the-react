@@ -2,10 +2,10 @@
 
 import { Component } from "@/engine/core/go-c";
 
-export class PlayerTag extends Component {
+export class PlayerTag extends Component<"player"> {
     constructor(readonly kind = "player" as const) { super(); }
 }
 
-export class EnemyTag extends Component {
+export class EnemyTag extends Component<"enemy"> {
     constructor(readonly kind = "enemy" as const) { super(); }
 }

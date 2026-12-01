@@ -3,9 +3,9 @@ import { EventBus } from "@/engine/events/EventBus";
 import { createPlayer } from "@/engine/factories/createEntity";
 import { ObjectID } from "../core/go-c";
 
-// System responsible for handling game-related actions, such as spawning the player especifally.
+// System responsible for handling game-related actions, such as spawning the player.
 export class GameSystem {
-    constructor(private events: EventBus) {}
+    constructor(private events: EventBus) { }
 
     spawnPlayer(state: GameState): ObjectID {
         const playerObject = createPlayer();
@@ -13,9 +13,11 @@ export class GameSystem {
         // Adding the object to the game world
         state.world.spawn(playerObject);
 
-        // Adding the enemy to the entities map
-        state.entities.set(playerObject.id, playerObject);
+        // Emitting an event that a player has been spawned
+        this.events.emit({ type: "playerSpawned", playerID: playerObject.id });
 
         return playerObject.id;
     }
+
+    
 }
