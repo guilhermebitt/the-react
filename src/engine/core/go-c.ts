@@ -34,6 +34,13 @@ export class World {
     private objects = new Map<ObjectID, GameObject<any>>();
     private pendingRemovals = new Set<ObjectID>();
 
+    constructor(worldData?: WorldData) {
+        if (worldData) {
+            this.objects = new Map(Object.entries(worldData.objects).map(([id, go]) => [id, go as GameObject<any>]));
+            this.pendingRemovals = new Set(Object.keys(worldData.pendingRemovals));
+        }
+    }
+
     spawn<K extends ComponentKind>(go: GameObject<K>): GameObject<K> {
         this.objects.set(go.id, go);
         return go;
@@ -61,3 +68,8 @@ export class World {
     }
 
 }
+
+export type WorldData = {
+    objects: { [id: ObjectID]: GameObject };
+    pendingRemovals: { [id: ObjectID]: true };
+};

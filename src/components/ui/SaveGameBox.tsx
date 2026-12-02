@@ -11,17 +11,19 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTrash, faPlay } from '@fortawesome/free-solid-svg-icons';
 import { useNavigate } from 'react-router-dom';
 import * as funcs from '@/utils/functions';
+import { SaveId } from '@/engine/systems';
+import { GameState, GameStateData, PLAYER_ID } from '@/engine/core/types';
 
 // Custom Hooks
-import { useStore } from '@/stores';
+import { useEngineStore, useStore } from '@/stores';
 import { useLogic } from '@/hooks';
 import { useSaveManager } from '@/hooks/useSaveManager';
 import { useConfirmDialog } from '@/hooks/useConfirmDialog';
 
 // Stylesheets
-import styles from './SaveGame.module.css';
+import styles from './SaveGameBox.module.css';
 
-function SaveGame({ saveId }) {
+/* function SaveGameOld({ saveId }) {
   const [CDComponent, confirm] = useConfirmDialog();
   const [saves, setSaves] = useLocalStorage('saves', savesData)
   const [load, setLoad] = useState(false);
@@ -39,8 +41,8 @@ function SaveGame({ saveId }) {
     navigate(game.getCurrent()?.eventData?.path);
   }, [load])
 
-  function getMap(game) {
-    return maps[game.currentMap];
+  function getMap(game: any): any {
+    return (maps as any)[game.currentMap];
   }
 
   function handleStartGame() {
@@ -71,8 +73,8 @@ function SaveGame({ saveId }) {
     const { regionKey, mapData } = result || {regionKey: null};
 
     // Updating the gameData with the region
-    newGameState.game.currentMap = regionKey || "wildForest";
-    newGameState.game.mapArea = mapData || [];
+    newGameState.game.currentMap = regionKey || "wildForest" as any;
+    newGameState.game.mapArea = mapData || [] as any;
     
     setSaves(prevSaves => ({
       ...prevSaves,
@@ -120,6 +122,42 @@ function SaveGame({ saveId }) {
       </section>
     </>
   );
+}; */
+
+export interface SaveGameBoxProps {
+  saveData: GameStateData | null;
+  saveId: SaveId;
+  handleNewSave: (saveId: SaveId) => void;
+  handleDeleteSave: (saveId: SaveId) => void;
+  handleStartGame: (saveId: SaveId) => void;
+}
+
+function SaveGameBox({ saveData, saveId, handleNewSave, handleDeleteSave, handleStartGame }: SaveGameBoxProps) {
+
+  return (
+    <>
+      <section className={styles.saveGameContainer}>
+        {
+          saveData ?
+          <div className={styles.save}>
+            <div className={styles.infoContainer}>
+              <img className={styles.saveImg} src={""} alt="" />  {/* Need to get the image source from the save data */}
+              <div className={styles.info}>
+                <p>Map: {saveData.map}</p>
+                <p>Time Played: {saveData.timePlayed}</p>
+                <p>Money: {}</p>
+              </div>
+            </div>
+            <div className={styles.actions}>
+              <button onClick={() => handleDeleteSave(saveId)}><FontAwesomeIcon icon={faTrash}/></button>
+              <button onClick={() => handleStartGame(saveId)}><FontAwesomeIcon icon={faPlay}/></button>
+            </div>
+          </div> :
+          <button className={styles.newSave} onClick={() => handleNewSave(saveId)}>New Save Game</button>
+        }
+      </section>
+    </>
+  );
 };
 
-export default SaveGame;
+export default SaveGameBox;

@@ -1,19 +1,16 @@
 import { Action } from "@/engine/actions/types";
-import { GameEngine } from "@/engine/GameEngine";
+import { DispatchResult, GameEngine } from "@/engine/GameEngine";
 import { create } from "zustand";
 
 export type EngineStore = {
     engine: GameEngine;
-    dispatch: (a: Action) => void;
+    dispatch: <T extends Action["type"]>(action: Extract<Action, { type: T }>) => DispatchResult<T>;
 }
 
-const SEED = 123456789; // TODO: make this configurable
-const engine = new GameEngine(SEED);
+const engine = new GameEngine();
 
 export const useEngineStore = create<EngineStore>((set, get) => ({
     engine,
 
-    dispatch: (action) => {
-        get().engine.dispatch(action);
-    }
+    dispatch: (action) => get().engine.dispatch(action),
 }))

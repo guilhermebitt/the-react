@@ -1,9 +1,9 @@
 import { GameState } from "@/engine/core/types";
-import { ValidationResult } from "../validate";
-import { CombatAction } from "../types";
 import enemiesJson from "@/engine/data/enemies.json";
+import { ValidationResult } from ".";
+import { CombatAction } from "../types";
 
-export function validateAttack(state: GameState, action: Extract<CombatAction, { type: "attack" }>): ValidationResult {
+export function validateAttack(action: Extract<CombatAction, { type: "attack" }>, state: GameState): ValidationResult {
     const { attackerId, targetId } = action;
 
     if ( !attackerId || !state.world.get(attackerId)) return { valid: false, message: "Invalid attacker" };

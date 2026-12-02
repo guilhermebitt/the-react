@@ -1,5 +1,5 @@
 import { GameState } from "@/engine/core/types";
-import { ValidationResult } from "../validate";
+import { ValidationResult } from ".";
 
 export function validateSpawnPlayer(state: GameState): ValidationResult {
     if (state.world.get("player")) return { valid: false, message: "Player already exists" };

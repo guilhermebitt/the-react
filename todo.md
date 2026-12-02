@@ -264,3 +264,6 @@ const gameLog = useEngineSelector(
   shallowEqual
 );
 ```
+
+## Screens x Componentes
+deve-se evitar de componentes reacts terem contato com a engine, quem deve ter contato com a engine são as Screens!

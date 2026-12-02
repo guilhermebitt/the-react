@@ -1,7 +1,7 @@
 import { ObjectID } from "@/engine/core/go-c";
 
 import enemiesJson from "@/engine/data/enemies.json";
-import { SaveId } from "../systems/SaveSystem";
+import { SaveId } from "../systems";
 
 // Development and debugging actions
 export type DebugAction = 
@@ -9,12 +9,16 @@ export type DebugAction =
 
 // game actions (general)
 export type GameAction = 
-  | { type: "spawnPlayer" };
+  | { type: "spawnPlayer"; };
 
-// save actions
-export type SaveAction =
-  | { type: "createSave"; seed: number; saveId: SaveId }
-  | { type: "saveGame"; saveId: SaveId }
+// save management actions
+export type SaveAction = 
+  | { type: "createSave"; saveId: SaveId; }
+  | { type: "getSave"; saveId: SaveId; }
+  | { type: "loadSave"; saveId: SaveId; }
+  | { type: "deleteSave"; saveId: SaveId; }
+  | { type: "createSaveSlots"; }
+  | { type: "getAllSaves"; }
 
 // combat actions
 export type CombatAction = 
@@ -23,9 +27,8 @@ export type CombatAction =
   | { type: "healthChanged"; entityId: ObjectID }
   | { type: "manaChanged"; entityId: ObjectID }
 
-export type Action =
+export type Action = 
   | DebugAction
-  | GameAction
   | SaveAction
-  | CombatAction
-  
+//  | GameAction
+//  | CombatAction

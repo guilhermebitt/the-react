@@ -1,7 +1,7 @@
 import { ObjectID } from "@/engine/core/go-c";
-import { ValidationResult } from "@/engine/actions/validate";
 import { SaveId } from "@/engine/systems/SaveSystem";
 import { GameState } from "../core/types";
+import { ValidationResult } from "../actions/validators";
 
 // combat events
 export type CombatEvent =
@@ -16,6 +16,13 @@ export type CombatEvent =
 export type DebugEvent =
     | { type: "debug", message: string }
 
+export type SaveEvent =
+    | { type: "saveCreated", saveId: SaveId }
+    | { type: "saveLoaded", saveId: SaveId }
+    | { type: "saveDeleted", saveId: SaveId }
+    | { type: "saveLoadFailed", reason: string }
+    | { type: "saveSlotsCreated" }
+
 export type GameEvent =
     | { type: "actionRejected", reason: ValidationResult }
     | { type: "playerSpawned", playerID: ObjectID }
@@ -23,3 +30,4 @@ export type GameEvent =
     | { type: "stateStarted", state: GameState }
     | DebugEvent
     | CombatEvent
+    | SaveEvent

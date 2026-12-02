@@ -24,12 +24,12 @@ function TestingScreen() {
       setTest(`Um inimigo foi spawnado! ID: ${event.enemyId}`);
     });
 
-    // Spawning new GameObjects
+    /* // Spawning new GameObjects
     const playerSpawned = engine.dispatch({ type: "spawnPlayer" });
     const enemySpawned = engine.dispatch({
       type: "spawnEnemy",
       enemyKey: "slime"
-    });
+    }); */
 /* 
     if (enemySpawned.success && playerSpawned.success) {
       engine.dispatch({
